@@ -64,3 +64,24 @@ time{grid-area:5/1;transform:none;font-size:min(6vw,4svh)}
 #modulo input[type=radio]{accent-color:#790d26;width:18px;height:18px;vertical-align:middle;margin-right:8px}
 #modulo button{display:block;margin:22px auto;width:auto;height:auto;font:600 12px Montserrat,Arial,sans-serif;text-transform:uppercase;letter-spacing:.1em}
 #modulo small{display:block;text-align:center;text-transform:none;letter-spacing:0;font:13px/1.6 Montserrat,Arial,sans-serif}
+#luogo .pill{display:inline-flex;align-items:center;justify-content:center;gap:12px}
+.map-arrow{margin:0;flex:none}
+.controls button,nav a,.photos,#luogo .pill{touch-action:manipulation}
+.controls button{width:46px;height:46px}
+@media(max-width:650px){
+  nav .pill{padding:12px 20px}
+  nav a{display:grid;align-items:center;min-height:44px}
+  .photos{touch-action:pan-y pinch-zoom}
+  .photos img{outline-offset:4px}
+  .controls{gap:20px}
+  #luogo .pill{padding:14px 18px;font-size:11px;letter-spacing:.1em}
+  section{padding:60px 6%}
+  h2{font-size:clamp(36px,10vw,50px)}
+  address{font-size:11px;letter-spacing:.04em}
+}
+@media(orientation:landscape) and (max-height:520px){
+  header{min-height:320px;grid-template-rows:64px minmax(0,1fr) 64px}
+  nav{padding:0;border:none}
+  h1 span{margin-bottom:10px;font-size:9px;letter-spacing:.08em}
+  time{font-size:20px;gap:8px}
+}
