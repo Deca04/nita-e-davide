@@ -51,9 +51,8 @@
 <span>R.S.V.P.</span>
 <h2>Ci sarai?</h2>
 <p>Ti chiediamo una risposta per ogni invitato, anche se non potrai essere con noi.</p>
-<div id="modulo">Il modulo sarà disponibile a breve.</div>
-<template id="risposta">
-<form method="post">
+<div id="modulo">
+<form method="post" action="https://formsubmit.co/71770398ae125b49d23106524d3a1d0d">
 <input type="hidden" name="_subject" value="Nita e Davide | Risposta all’invito">
 <input type="hidden" name="_template" value="table">
 <label>Nome<input type="text" name="Nome" autocomplete="given-name" required maxlength="80" pattern=".*\S.*"></label>
@@ -65,7 +64,45 @@
 <button type="submit" class="pill">Invia la risposta</button>
 <small>FormSubmit recapita la risposta agli organizzatori via email. Gli altri invitati non possono vederla.</small>
 </form>
-</template>
+<p role="status" id="esito"></p>
+<button type="button" class="pill" hidden style="display:none" id="altra">Rispondi per un’altra persona</button>
+</div>
+<script>
+const form = document.querySelector('#modulo form');
+const send = form.querySelector('button');
+const statusText = document.querySelector('#esito');
+const another = document.querySelector('#altra');
+form.addEventListener('submit', async event => {
+  event.preventDefault();
+  if (send.disabled) return;
+  send.disabled = true;
+  statusText.textContent = 'Invio in corso…';
+  try {
+    const response = await fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
+      method:'POST', headers:{Accept:'application/json'},
+      body:new URLSearchParams(new FormData(form)), signal:AbortSignal.timeout?.(25000)
+    });
+    if (!response.ok || String((await response.json()).success) !== 'true') throw new Error();
+    form.reset();
+    form.hidden = true;
+    statusText.textContent = 'Grazie! La tua risposta è stata inviata.';
+    another.hidden = false;
+    another.style.display = 'block';
+    statusText.scrollIntoView({block:'center'});
+  } catch {
+    statusText.textContent = 'Invio non confermato. Controlla la connessione e riprova oppure contatta gli sposi.';
+  } finally {
+    send.disabled = false;
+  }
+});
+another.onclick = () => {
+  another.hidden = true;
+  another.style.display = 'none';
+  statusText.textContent = '';
+  form.hidden = false;
+  form.elements.Nome.focus();
+};
+</script>
 </section>
 <section id="regalo">
 <svg viewBox="0 0 100 80" width="94" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
