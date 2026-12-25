@@ -33,3 +33,6 @@ address{line-height:2;letter-spacing:.08em;margin-bottom:26px}
 footer{padding:32px;font-size:54px;border-top:1px solid #fff4}
 @media(max-width:650px){h1{font-size:20vw}h1 span{font-size:10px;letter-spacing:.18em;max-width:230px;margin:0 auto 28px;line-height:2}nav{top:12px}section{padding:74px 6%}body{font-size:20px}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}img{transition:none}}
+.coordinate{margin:auto;max-width:480px;padding:22px 0;border-block:1px solid #790d2655}
+.coordinate code{display:block;font:500 clamp(13px,3.8vw,20px)/1.6 monospace;margin:8px 0;user-select:all}
+.coordinate small{font:500 12px Montserrat,Arial,sans-serif}
