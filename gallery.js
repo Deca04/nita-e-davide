@@ -5,6 +5,7 @@ function change(step) {
   images[current].classList.remove('active');
   current = (current + step + images.length) % images.length;
   images[current].classList.add('active');
+  images[current].parentElement.href = images[current].src;
   document.querySelector('#counter').textContent = [current+1, images.length].map(n=>String(n).padStart(2,'0')).join(' / ');
 }
 document.querySelectorAll('.controls button').forEach((btn,i)=>btn.onclick=()=>change(i?1:-1));

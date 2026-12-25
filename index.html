@@ -7,16 +7,23 @@
 <meta name="robots" content="noindex">
 <title>Vi invitiamo al nostro matrimonio – Nita e Davide</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Italianno&family=Montserrat:wght@500;600&display=swap">
-<link rel="stylesheet" href="style.css">
-<script defer src="gallery.js"></script>
-</head>
+<link rel="stylesheet" href="style.css?v=4">
+<script defer src="gallery.js?v=4"></script>
+<style>.photos img{filter:url(#clarity)}</style></head>
 <body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute;margin:0">
+<defs>
+<filter id="clarity" color-interpolation-filters="sRGB">
+<feConvolveMatrix order="3" kernelMatrix="0 -1 0 -1 16 -1 0 -1 0" divisor="12" preserveAlpha="true"/>
+</filter>
+</defs>
+</svg>
 <header id="invito">
-<div class="photos" aria-label="Galleria fotografica">
+<a class="photos" href="foto/1.jpg?v=2" target="_blank" rel="noopener" aria-label="Apri la foto alla risoluzione originale">
 <img class="active" src="foto/1.jpg?v=2" alt="Nita e Davide allo specchio tra fiori bianchi">
 <img src="foto/2.jpg?v=2" alt="Nita e Davide lungo il fiume con le montagne sullo sfondo">
 <img src="foto/3.jpg?v=2" alt="Un primo piano di Nita e Davide">
-</div>
+</a>
 <nav><a class="logo" href="#invito">N<i>&amp;</i>D</a><a href="#luogo">Dove</a><a class="pill" href="#rsvp">RSVP</a></nav>
 <h1><span>Vi invitiamo al nostro matrimonio</span>Nita <em>e</em> Davide</h1>
 <time datetime="2027-09-25">25 settembre 2027</time>
