@@ -70,7 +70,7 @@ time{grid-area:5/1;transform:none;font-size:min(6vw,4svh)}
 .controls button{width:46px;height:46px}
 @media(max-width:650px){
   nav .pill{padding:12px 20px}
-  nav a{display:grid;align-items:center;min-height:44px}
+  nav a{display:flex;align-items:center;min-height:44px}
   .photos{touch-action:pan-y pinch-zoom}
   .photos img{outline-offset:4px}
   .controls{gap:20px}
